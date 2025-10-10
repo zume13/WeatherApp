@@ -2,3 +2,13 @@
   color: rgb(238, 190, 101);
   font-weight: bold;
 }
+
+html {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+

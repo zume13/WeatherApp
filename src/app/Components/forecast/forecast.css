@@ -1,0 +1,21 @@
+@keyframes fade-in {
+    0%{ opacity: 0; transform: translateX(-8px);}
+    100%{ opacity: 1; transform: translateX(0);}
+}
+
+@keyframes fade-out {
+    0%{ opacity: 1; transform: translateX(0);}
+    100%{ opacity: 0; transform: translateX(8px);}
+}
+
+.fade-in {  
+
+  animation: fade-in 300s ease-out forwards;
+
+}
+
+.fade-out {  
+
+  animation: fade-out 300s ease-in forwards;
+
+}

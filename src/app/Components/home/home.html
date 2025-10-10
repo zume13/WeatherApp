@@ -1,15 +1,21 @@
-<div class="container-1 flex flex-col ml-2 mr-2 gap-10 w-full md:flex-row ">
+<div class="container-1 flex flex-col gap-10 w-full max-w-6xl 
+pb-15 pt-35
+sm:pt-25 sm:pb-25
+md:flex-row md:absolute md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 px-8  lg:px-2">
 
-    <div class="p-card flex flex-col gap-4 justify-center">
+    <div class="p-card flex flex-col gap-7 justify-center items-start">
         <div>
-            <div class="text-xs font-bold sm:sm bg-white/50 w-fit py-1 px-1.5 rounded-lg">Most Accurate Weather App</div>
+            <div class="text-xs font-bold bg-white/50 w-fit py-1 px-1.5 rounded-lg">Most Accurate Weather App</div>
         </div>
         <p class="text-blue-50 font-semibold text-4xl sm:text-5xl lg:text-6xl">Weather Made<br><span class="text-amber-400">Beautiful</span></p>
-        <p class="text-base text-gray-100 sm:text-base md:text-lg">Get precise weather forecasts with our stunning, easy-to-use app. Plan your days with confidence using our 5-day forecast and real-time updates.</p>
+        <p class="text-base text-justify text-gray-100 sm:text-base md:text-lg">Get precise weather forecasts with our stunning, easy-to-use app. Plan your days with confidence using our 5-day forecast and real-time updates.</p>
+        <button (click)="tryNow()" 
+        class="w-fit text-base text-gray-100 bg-white/20 backdrop-blur-md 
+        border-b border-white/40 px-3 py-1 rounded-md md:text-lg hover:cursor-pointer active:opacity-70 duration-300">Try Now</button>
     </div>
 
    <div class="flex justify-center">
-        <img src="assets/sample-card.png" alt="card" class="rounded-[2vw] ">
+        <img src="assets/sample-card.png" alt="card" class="rounded-[2vw] border-white/50 border-b border-t-2">
    </div>
 
 </div>

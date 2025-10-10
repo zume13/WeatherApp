@@ -1,0 +1,111 @@
+<div class="flex flex-col justify-center items-center pt-30 pb-5 gap-3 px-4">
+    <div class="flex flex-col justify-center items-center gap-2 px-3 mb-8">
+        <p class="text-3xl sm:text-4xl md:text-5xl text-neutral-100 font-bold">Let's Connect</p>
+        <p class="text-md sm:text-lg md:text-xl text-neutral-100 text-center">
+            Your weather questions matter to us. Reach out and let's make forecasting better together.
+        </p>
+    </div>
+    <div class="flex flex-col justify-center md:flex-row md:h-fit w-screen p-4">
+        <div class="flex flex-col md:flex-row gap-6 text-white w-full max-w-6xl">
+        
+            <form [formGroup]="form" (ngSubmit)="onSubmit()" class="flex flex-col flex-1 border border-white/30 bg-white/25 backdrop-blur-md px-6 py-3 rounded-2xl">
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <div class="flex flex-col flex-1">
+                        <label for="firstName" class="mb-1 mx-1 font-medium">First Name</label>
+                        <input id="firstName" placeholder="Enter First Name" type="text" formControlName="firstName" required
+                            class="py-2 px-3 rounded-xl border border-gray-300">
+                            @if((form.controls['firstName'].dirty) || (form.controls['firstName'].touched)){
+                                @if(form.controls['firstName'].errors?.['required']){
+                                    <small>This field is required.</small>
+                                }
+                            }
+                    </div>
+
+                    <div class="flex flex-col flex-1">
+                        <label for="lastName" class="mb-1 mx-1 font-medium">Last Name</label>
+                        <input id="lastName" placeholder="Enter Last Name" type="text" formControlName="lastName" required
+                            class="py-2 px-3 rounded-xl border border-gray-300">
+                            @if((form.controls['lastName'].dirty) || (form.controls['lastName'].touched)){
+                                @if(form.controls['lastName'].errors?.['required']){
+                                    <small>This field is required.</small>
+                                }
+                            }
+                    </div>
+                </div>
+
+                <div class="flex flex-col mt-2">
+                    <label for="email" class="mb-1 mx-1 font-medium">Email</label>
+                    <input id="email" placeholder="Enter your email" type="email"  formControlName="email" required
+                        class="py-2 px-3 border border-gray-300 rounded-xl">
+                        @if((form.controls['email'].dirty) || (form.controls['email'].touched)){
+                            @if(form.controls['email'].errors?.['email']){
+                                <small>Enter a valid email.</small>
+                            }
+                            @else if(form.controls['email'].errors?.['required']){
+                                <small>This field is required.</small>
+                            }
+                        }
+                </div>
+
+                <div class="flex flex-col mt-2">
+                    <label for="subject" class="mb-1 mx-1 font-medium">Subject</label>
+                    <input id="subject" placeholder="Enter the subject" type="text" formControlName="subject" required
+                        class="py-2 px-3 border border-gray-300 rounded-xl">
+                        @if((form.controls['subject'].dirty) || (form.controls['subject'].touched)){
+                            @if(form.controls['subject'].errors?.['required']){
+                                <small>This field is required.</small>
+                            }
+                        }
+                </div>
+
+                <div class="flex flex-col mt-2">
+                    <label for="message" class="mb-1 mx-1 font-medium">Your Message</label>
+                    <textarea id="message" placeholder="Your message here" rows="4" formControlName="message" required
+                        class="py-2 px-3 border border-gray-300 rounded-xl"></textarea>
+                          @if((form.controls['message'].dirty) || (form.controls['message'].touched)){
+                            @if(form.controls['message'].errors?.['required']){
+                                <small>This field is required.</small>
+                            }
+                        }
+                </div>
+                <button type="submit" [disabled]="form.invalid" class="bg-white/35 max-w-fit px-3 py-1 mt-3 ml-1 rounded-lg hover:cursor-pointer hover:bg-blue-300">Submit</button>
+            </form>
+
+            <div class="flex flex-col h-fit md:max-w-fit p-6 items-center border border-white/30 bg-white/25 backdrop-blur-md rounded-2xl md:w-1/3">
+                <div class="flex flex-row gap-2 justify-center items-center">
+                    <p class="font-semibold ">Get in Touch</p>
+                    <img src="assets/touch.svg" alt="">
+                </div>
+                <button class="mb-2 py-4 px-4 rounded-lg flex flex-row gap-4 justify-center items-start hover:bg-white/40 hover:cursor-pointer duration-300 ease-in-out">
+                    <img class="w-8 md:w-8 lg:w-10 bg-black/30 p-1 rounded-md" src="assets/phone.svg" alt="Phone">
+                    <div>
+                        <p class="font-medium">Phone Support</p>
+                        <p  class="text-xs">(+1) 87000</p>
+                    </div>
+                </button>
+                <button class="mb-2 py-4 px-4 rounded-lg flex flex-row gap-4 justify-center items-start hover:bg-white/40 hover:cursor-pointer duration-300 ease-in-out">
+                    <img class="w-8 md:w-8 lg:w-10 bg-black/30 p-1 rounded-md" src="assets/mail.svg" alt="mail">
+                    <div>
+                        <p class="font-medium">Email Support</p>
+                        <p class="text-xs">Weather@gmail.com</p>
+                    </div>
+                </button>
+                <button class="mb-2 py-4 px-4 rounded-lg flex flex-row gap-6.5 justify-center items-start hover:bg-white/40 hover:cursor-pointer duration-300 ease-in-out">
+                    <img class="w-8 md:w-8 lg:w-10 bg-black/30 p-1 rounded-md" src="assets/loc.svg" alt="mail">
+                    <div>
+                        <p class="font-medium">Location</p>
+                        <p class="text-xs">Mexico, Pampanga</p>
+                    </div>
+                </button>
+                <button class="mb-2 py-4 px-4 rounded-lg flex flex-row gap-2 justify-center items-start hover:bg-white/40 hover:cursor-pointer duration-300 ease-in-out">
+                    <img class="w-8 md:w-8 lg:w-10 bg-black/30 p-1 rounded-md" src="assets/notif.svg" alt="mail">
+                    <div>
+                        <p class="font-medium">Alerts</p>
+                        <p class="text-xs">Instant severe weather<br>
+                            notifications available</p>
+                    </div>
+                </button>
+            </div>  
+        </div>
+    </div>
+</div>

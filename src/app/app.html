@@ -1,13 +1,16 @@
-<div class="grid min-h-screen grid-rows-[auto_1fr]">
 
   <nav class="flex flex-col sm:flex-row items-center justify-between 
-              w-full h-auto sm:h-20 bg-white/15 backdrop-blur-md 
-              border-b border-white/40 p-2 sm:p-0 space-y-2 sm:space-y-0">
+              w-full h-fit sm:h-20 bg-white/15 backdrop-blur-md 
+              border-b border-white/40 p-2 sm:p-0 space-y-2 sm:space-y-0 z-10
+              fixed top-0 left-0 right-0">
 
-    <div class="flex items-center text-white font-bold text-lg ml-2 sm:ml-5 mr-2 sm:mr-5">
-      <img src="assets/icon.png" alt="logo" class="w-12 h-12">
-      <p class="ml-2">Weather App</p>
-    </div>
+    <a routerLink="/home">
+      <div class="flex items-center text-white font-bold text-lg ml-2 sm:ml-5 mr-2 sm:mr-5">
+        <img src="assets/icon.png" alt="logo" class="w-12 h-12">
+        <p class="ml-2">Weather App</p>
+      </div>
+    </a>
+    
 
     @if(!isMenuOpen){
       <button id="menu-btn" 
@@ -24,11 +27,11 @@
           (click)="toggleMenu()">
         <span class="absolute left-0 right-0 top-1/2 -translate-y-1/2
                     block w-6 h-0.5 bg-white
-                    rotate-45 transition-transform duration-300">
+                    rotate-45 transition-transform duration-500">
         </span>
         <span class="absolute left-0 right-0 top-1/2 -translate-y-1/2
                     block w-6 h-0.5 bg-white
-                    -rotate-45 transition-transform duration-300">
+                    -rotate-45 transition-transform duration-500">
         </span>
       </button>
     }
@@ -37,35 +40,39 @@
 
        <div class="text-white font-medium text-lg space-x-2 ml-3 sm:flex hidden">
         <button>
-          <a routerLink="/home" routerLinkActive="active" class="hover:text-amber-400 mr-5">Home</a>
+          <a routerLink="/home" routerLinkActive="active" class="hover:text-amber-400 duration-300 mr-5">Home</a>
         </button>
         <button>
-          <a routerLink="/forecast" routerLinkActive="active" class="hover:text-amber-400 mr-5">Forecast</a>
+          <a routerLink="/forecast" routerLinkActive="active" class="hover:text-amber-400 duration-300 mr-5">Forecast</a>
+        </button>
+        <button>
+          <a routerLink="/contact" routerLinkActive="active" class="hover:text-amber-400 duration-300 mr-5">Contact Us</a>
         </button>
       </div>
 
-      <input 
-        type="text" 
-        placeholder="Search for a City..." 
-        class="bg-white/50 text-black text-xs py-2 px-2 rounded-md flex-1 min-w-0 sm:max-w-[13rem]"
+      @if(route){
+         <input
+          (input)="updateValue($event)"
+          type="text" 
+          placeholder="Search for a City..." 
+          class="bg-white/50 text-black text-xs py-2 px-2 rounded-md flex-1 min-w-0 sm:max-w-[13rem]"
       >
-      <button class="bg-white text-xs font-medium py-2 px-3 rounded-md sm:mr-5 hover:cursor-pointer">
+        <button (click)="getForecast()"  class="bg-white text-xs font-medium py-2 px-3 rounded-md sm:mr-5 hover:cursor-pointer active:opacity-70 duration-300">
         Search
       </button>
+      }
     </div>
 
     <div id="menu" class="items-start text-white font-medium text-lg space-x-2 ml-3 flex sm:hidden transition-all duration-350 ease-in-out" 
       [ngClass]="isMenuOpen ? menuOpen : menuClosed">
       <a routerLink="/home" routerLinkActive="active" class="hover:text-amber-400 hover:underline transition-all duration-350">Home</a>
       <a routerLink="/forecast" routerLinkActive="active" class="hover:text-amber-400 hover:underline transition-all duration-350">Forecast</a>
+      <a routerLink="/contact" routerLinkActive="active" class="hover:text-amber-400">Contact Us</a>
     </div>
 
   </nav>
 
-  <main class="p-4 flex justify-center items-start">
-    <div class="w-full max-w-5xl">
-      <router-outlet></router-outlet>
-    </div>
+  <main class="flex justify-center items-center overflow-auto h-screen w-full">
+    <router-outlet></router-outlet>
   </main>
   
-</div>

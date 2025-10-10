@@ -40,3 +40,26 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# -------------------------
+# .NET-specific ignores
+# -------------------------
+
+# Build folders
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+
+# Config files (keep secrets safe)
+appsettings.json
+appsettings.*.json
+
+# Dotnet artifacts
+*.dll
+*.exe
+*.pdb
+*.db
+*.log
